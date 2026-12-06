@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture Decisions
+
+- **Direct ordering pricing:** Compute all order subtotals, modifiers, tax, and delivery fees server-side from `src/data/jimbos.ts` inside `src/functions/ordering.functions.ts` (outside `src/server/` to satisfy TanStack Start client import protection) so client-submitted totals are never trusted.
+- **Database privacy for public forms:** Store direct orders (`public.orders`) and contact/catering inquiries (`public.contact_inquiries`) via `supabaseAdmin` inside validated TanStack server functions with RLS enabled and no anonymous read policies so customer PII is never exposed to visitors.
+- **Routing structure:** Keep `/` as the primary ordering landing page and expose dedicated `/locations` and `/contact` routes (with optional search params on `/contact`) so navigation and deep links never 404.
