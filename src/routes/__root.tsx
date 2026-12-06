@@ -83,20 +83,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Jimbo's Hamburger Palace | Classic NYC Burgers, Breakfast & Shakes" },
-      {
-        name: "description",
-        content:
-          "Order direct from Jimbo's Hamburger Palace in Harlem and the Bronx. Hand-smashed burgers, all-day breakfast platters, chopped cheeses, and hand-spun shakes since 1970.",
-      },
-      { property: "og:title", content: "Jimbo's Hamburger Palace | Harlem & Bronx NYC" },
-      {
-        property: "og:description",
-        content:
-          "Classic NYC smashed burgers, breakfast platters, and thick diner shakes since 1970. Order direct for fast pickup or local delivery with no app markups.",
-      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "robots", content: "noindex, nofollow" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -139,6 +128,9 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <CartProvider>
         <div className="flex min-h-screen flex-col bg-background text-foreground">
+          <div className="bg-primary px-4 py-2 text-center text-xs font-medium leading-relaxed text-primary-foreground" role="note">
+            Preview — this is a concept site for Jimbo&apos;s Hamburger Palace. Online ordering is not live yet.
+          </div>
           <SiteHeader />
           <main className="flex-1">
             <Outlet />

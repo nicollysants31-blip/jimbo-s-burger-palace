@@ -30,13 +30,13 @@ export interface BranchLocation {
   address: string;
   cityStateZip: string;
   phoneDisplay: string;
-  phoneHref: string;
+  phoneHref: string | null;
   hoursWeekday: string;
   hoursWeekend: string;
   pickupMinutes: number;
   deliveryMinutes: number;
   highlight: string;
-  mapsUrl: string;
+  mapsUrl: string | null;
 }
 
 export const MENU_CATEGORIES: Array<{
@@ -83,10 +83,9 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: "classic-jimbos-smash",
     category: "burgers",
-    name: "Classic 1970 Smashed Cheeseburger",
+    name: "Classic Smashed Cheeseburger",
     description: "Single griddled beef patty, melted American cheese, crisp onions, pickles, ketchup, and mustard — the original Amsterdam Ave legend.",
     priceCents: 795,
-    badge: "Since 1970",
     customizable: true,
     allowedModifiers: BURGER_MODS,
   },
@@ -267,53 +266,55 @@ export const LOCATIONS: BranchLocation[] = [
     shortName: "Bronx — Willis Ave",
     name: "Jimbo's Bronx — Willis Ave",
     borough: "South Bronx (10454)",
-    address: "372 Willis Ave",
+    address: "Address to be confirmed",
     cityStateZip: "Bronx, NY 10454",
-    phoneDisplay: "(718) 555-0154",
-    phoneHref: "tel:+17185550154",
-    hoursWeekday: "Mon–Thu: 7:00 AM – 11:00 PM",
-    hoursWeekend: "Fri–Sun: 7:00 AM – 12:00 AM",
+    phoneDisplay: "Phone to be confirmed",
+    phoneHref: null,
+    hoursWeekday: "Hours to be confirmed",
+    hoursWeekend: "Hours to be confirmed",
     pickupMinutes: 15,
     deliveryMinutes: 30,
-    highlight: "Flagship South Bronx Grill • Fast Direct Pickup",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Jimbo's+Hamburger+Palace+Willis+Ave+Bronx+NY+10454",
+    highlight: "Willis Ave • Branch details to be confirmed",
+    mapsUrl: null,
   },
   {
     id: "burnside-bronx",
-    shortName: "Bronx — Burnside",
-    name: "Jimbo's Bronx — Burnside Ave",
+    shortName: "Bronx — Burnside/Jerome",
+    name: "Jimbo's Bronx — Burnside/Jerome",
     borough: "West Bronx (10453)",
-    address: "2040 Jerome Ave at Burnside",
+    address: "1977 Jerome Ave",
     cityStateZip: "Bronx, NY 10453",
-    phoneDisplay: "(718) 555-0182",
-    phoneHref: "tel:+17185550182",
-    hoursWeekday: "Mon–Thu: 7:00 AM – 11:00 PM",
-    hoursWeekend: "Fri–Sun: 7:00 AM – 12:00 AM",
+    phoneDisplay: "(718) 563-7187",
+    phoneHref: "tel:+17185637187",
+    hoursWeekday: "Hours to be confirmed",
+    hoursWeekend: "Hours to be confirmed",
     pickupMinutes: 15,
     deliveryMinutes: 35,
-    highlight: "Neighborhood Landmark • Late-Night Burgers",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Jimbo's+Hamburger+Palace+Burnside+Ave+Bronx+NY+10453",
+    highlight: "A Harlem & Bronx classic • Burgers & Breakfast",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=1977+Jerome+Ave+Bronx+NY+10453",
   },
   {
     id: "harlem-amsterdam",
     shortName: "Harlem — Amsterdam Ave",
     name: "Jimbo's Harlem — Amsterdam Ave",
     borough: "Manhattan / Harlem (10027)",
-    address: "125 Amsterdam Ave",
+    address: "1345 Amsterdam Ave",
     cityStateZip: "New York, NY 10027",
-    phoneDisplay: "(212) 555-0170",
-    phoneHref: "tel:+12125550170",
-    hoursWeekday: "Mon–Thu: 7:00 AM – 10:30 PM",
-    hoursWeekend: "Fri–Sun: 7:00 AM – 11:30 PM",
+    phoneDisplay: "(212) 865-8777",
+    phoneHref: "tel:+12128658777",
+    hoursWeekday: "Hours to be confirmed",
+    hoursWeekend: "Hours to be confirmed",
     pickupMinutes: 15,
     deliveryMinutes: 30,
-    highlight: "Original Roots Since 1970 • Breakfast & Smash Burgers",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=125+Amsterdam+Ave+New+York+NY",
+    highlight: "A Harlem & Bronx classic • Breakfast & Smash Burgers",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=1345+Amsterdam+Ave+New+York+NY+10027",
   },
 ];
 
 export function getLocationById(id: string): BranchLocation {
-  return LOCATIONS.find((loc) => loc.id === id) ?? LOCATIONS[0]!;
+  const location = LOCATIONS.find((loc) => loc.id === id) ?? LOCATIONS[0];
+  if (!location) throw new Error("No locations configured");
+  return location;
 }
 
 export function getMenuItemById(id: string): MenuItem | undefined {

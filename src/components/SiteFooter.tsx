@@ -1,5 +1,5 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { ExternalLink, Instagram, MapPin, Phone } from "lucide-react";
+import { ExternalLink, MapPin, Phone } from "lucide-react";
 import { LOCATIONS } from "@/data/jimbos";
 import { useCart } from "@/lib/cart-context";
 
@@ -25,28 +25,10 @@ export function SiteFooter() {
               Jimbo&apos;s Hamburger Palace
             </div>
             <p className="text-sm leading-relaxed text-surface-ink-muted">
-              Serving Harlem &amp; the Bronx since 1970. Smashed burgers, all-day breakfast
+              A Harlem &amp; Bronx classic. Smashed burgers, all-day breakfast
               platters, chopped cheeses, and hand-spun shakes — made your way, every day.
             </p>
-            <div className="flex items-center gap-3 pt-1">
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-surface-ink-foreground/20 px-3 py-1.5 text-xs font-medium text-surface-ink-foreground transition-colors hover:border-diner-amber hover:text-diner-amber"
-              >
-                <Instagram className="h-3.5 w-3.5" />
-                Instagram
-              </a>
-              <a
-                href="https://facebook.com"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-surface-ink-foreground/20 px-3 py-1.5 text-xs font-medium text-surface-ink-foreground transition-colors hover:border-diner-amber hover:text-diner-amber"
-              >
-                Facebook
-              </a>
-            </div>
+
           </div>
 
           <div className="space-y-3">
@@ -90,7 +72,7 @@ export function SiteFooter() {
               {LOCATIONS.map((loc) => (
                 <div key={loc.id} className="space-y-1.5 text-xs text-surface-ink-muted">
                   <div className="font-semibold text-surface-ink-foreground">{loc.shortName}</div>
-                  <a
+                  {loc.mapsUrl ? <a
                     href={loc.mapsUrl}
                     target="_blank"
                     rel="noreferrer"
@@ -100,16 +82,15 @@ export function SiteFooter() {
                     <span>
                       {loc.address}, {loc.cityStateZip}
                     </span>
-                  </a>
-                  <a
+                  </a> : <p className="flex items-start gap-1"><MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-diner-amber" /><span>{loc.address}</span></p>}
+                  {loc.phoneHref ? <a
                     href={loc.phoneHref}
                     className="flex items-center gap-1 font-medium text-surface-ink-foreground hover:text-diner-amber"
                   >
                     <Phone className="h-3.5 w-3.5 shrink-0 text-diner-amber" />
                     {loc.phoneDisplay}
-                  </a>
+                  </a> : <p className="flex items-center gap-1"><Phone className="h-3.5 w-3.5 shrink-0 text-diner-amber" />{loc.phoneDisplay}</p>}
                   <p>{loc.hoursWeekday}</p>
-                  <p>{loc.hoursWeekend}</p>
                 </div>
               ))}
             </div>

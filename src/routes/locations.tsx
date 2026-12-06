@@ -9,17 +9,20 @@ export const Route = createFileRoute("/locations")({
       {
         name: "description",
         content:
-          "Find Jimbo's Hamburger Palace branches across the Bronx (Willis Ave 10454 & Burnside Ave 10453) and Harlem (125 Amsterdam Ave). Daily hours, phone numbers, and direct ordering.",
+          "Find Jimbo's Hamburger Palace branches across the Bronx (Willis Ave 10454 & Burnside/Jerome 10453) and Harlem (1345 Amsterdam Ave). Confirmed contact details, unconfirmed hours, and demo ordering.",
       },
       { property: "og:title", content: "Locations & Hours | Jimbo's Hamburger Palace NYC" },
       {
         property: "og:description",
         content:
-          "Visit or order direct from our Bronx (10454, 10453) and Harlem (10027) diner grills.",
+          "Explore Harlem (10027) and Bronx (10454, 10453) location details and demo ordering. Hours to be confirmed.",
       },
       { property: "og:type", content: "website" },
+      { name: "robots", content: "noindex, nofollow" },
+      { property: "og:url", content: "/locations" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "/locations" }],
   }),
   component: LocationsPage,
 });
@@ -36,9 +39,8 @@ function LocationsPage() {
             Harlem &amp; Bronx Locations
           </h1>
           <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-            It all started back at 125 Amsterdam Ave in Manhattan. From there we expanded to
-            Burnside Ave and Willis Ave in the Bronx (10454) — keeping classic NYC neighborhood
-            flavors strong every day since 1970.
+            A Harlem &amp; Bronx classic. Find Harlem at 1345 Amsterdam Ave and Burnside/Jerome
+            at 1977 Jerome Ave. Willis Ave details and all opening hours are to be confirmed.
           </p>
         </div>
 
@@ -50,7 +52,7 @@ function LocationsPage() {
               Need Group Catering From Your Local Branch?
             </h2>
             <p className="text-sm text-muted-foreground">
-              Send your event details directly to our Harlem or Bronx kitchen managers.
+              Preview a catering inquiry for Harlem or the Bronx. Demo messages are not sent.
             </p>
           </div>
           <Button size="lg" asChild>

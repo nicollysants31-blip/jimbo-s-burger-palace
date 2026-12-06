@@ -1,9 +1,9 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, Send } from "lucide-react";
 import { LOCATIONS } from "@/data/jimbos";
 import { contactInquiryInputSchema } from "@/lib/order-pricing";
-import { submitContactInquiry, type InquiryConfirmation } from "@/functions/ordering.functions";
+import { createDemoInquiry } from "@/lib/demo-confirmations";
+import type { InquiryConfirmation } from "@/functions/ordering.functions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -32,7 +32,6 @@ export function ContactInquiryForm({
   const [submitting, setSubmitting] = useState(false);
   const [confirmation, setConfirmation] = useState<InquiryConfirmation | null>(null);
 
-  const runSubmitInquiry = useServerFn(submitContactInquiry);
 
   useEffect(() => {
     setInquiryType(defaultInquiryType);
@@ -64,7 +63,7 @@ export function ContactInquiryForm({
 
     setSubmitting(true);
     try {
-      const result = await runSubmitInquiry({ data: parsed.data });
+      const result = createDemoInquiry(parsed.data);
       setConfirmation(result);
       setName("");
       setEmail("");
@@ -82,13 +81,15 @@ export function ContactInquiryForm({
       <div className="diner-card p-8 text-center space-y-4">
         <CheckCircle2 className="mx-auto h-12 w-12 text-success" />
         <h3 className="font-display text-3xl font-bold uppercase text-foreground">
-          Message Received
+          Demo Message Received
         </h3>
         <p className="mx-auto max-w-md text-sm leading-relaxed text-muted-foreground">
           Thanks, <strong className="text-foreground">{confirmation.name}</strong>! Your{" "}
           <strong className="text-foreground">{confirmation.inquiryType}</strong> inquiry for{" "}
-          <strong className="text-foreground">{confirmation.locationName}</strong> has been logged
-          with our team.
+          <strong className="text-foreground">{confirmation.locationName}</strong> has been previewed.
+        </p>
+        <p className="text-sm text-muted-foreground">
+          Demo only — in the live site, this message would go to the store manager.
         </p>
         <Button type="button" variant="outline" onClick={() => setConfirmation(null)}>
           Send Another Message
@@ -131,7 +132,7 @@ export function ContactInquiryForm({
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            placeholder="(718) 555-0144"
+            placeholder="Your phone number"
           />
         </div>
         <div className="space-y-1.5">

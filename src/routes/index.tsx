@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Clock, Flame, Wallet } from "lucide-react";
+import shareBurgerAsset from "@/assets/jimbos-burger-share.jpg.asset.json";
+import { getRequestOrigin } from "@/lib/origin.functions";
 import heroBurgerImg from "@/assets/hero-burger.jpg";
 import { Button } from "@/components/ui/button";
 import { MenuSection } from "@/components/MenuSection";
@@ -8,23 +10,33 @@ import { ContactInquiryForm } from "@/components/ContactInquiryForm";
 import { useCart } from "@/lib/cart-context";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
+  loader: async () => ({ origin: await getRequestOrigin() }),
+  head: ({ loaderData }) => ({
     meta: [
-      { title: "Jimbo's Hamburger Palace | Order Direct in Harlem & The Bronx" },
+      { title: "Jimbo's Hamburger Palace | Harlem & Bronx Concept Preview" },
       {
         name: "description",
         content:
-          "Skip delivery app fees and order direct from Jimbo's Hamburger Palace in Harlem and the Bronx. Classic NYC smashed burgers, breakfast platters, and shakes since 1970.",
+          "Explore a concept preview for Jimbo's Hamburger Palace. A Harlem & Bronx classic with burgers, breakfast, and shakes. Online ordering is not live yet.",
       },
-      { property: "og:title", content: "Jimbo's Hamburger Palace | Order Direct NYC" },
+      { property: "og:title", content: "Jimbo's Hamburger Palace | Concept Preview" },
       {
         property: "og:description",
         content:
-          "Smashed burgers, all-day breakfast platters, chopped cheeses, and hand-spun shakes across Harlem & the Bronx since 1970.",
+          "A Harlem & Bronx classic. Preview the menu and demo ordering experience; online ordering is not live yet.",
       },
       { property: "og:type", content: "website" },
+      { name: "robots", content: "noindex, nofollow" },
+      { property: "og:url", content: "/" },
+      ...(loaderData ? [
+        { property: "og:image", content: `${loaderData.origin}${shareBurgerAsset.url}` },
+        { name: "twitter:image", content: `${loaderData.origin}${shareBurgerAsset.url}` },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+      ] : []),
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "/" }],
   }),
   component: HomePage,
 });
@@ -58,15 +70,14 @@ function HomePage() {
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
           <div className="max-w-2xl space-y-6">
             <p className="inline-block text-xs font-bold tracking-[0.2em] text-diner-amber uppercase">
-              Harlem &amp; The Bronx &bull; Serving NYC Since 1970
+              A Harlem &amp; Bronx classic
             </p>
             <h1 className="font-display text-5xl font-bold leading-[0.95] tracking-tight uppercase sm:text-6xl lg:text-7xl">
               Classic NYC Smashed Burgers, Breakfast &amp; Shakes.
             </h1>
             <p className="max-w-xl text-base leading-relaxed text-surface-ink-muted sm:text-lg">
-              Delicious food, your way, every day. From 125 Amsterdam Ave to Burnside and Willis
-              Ave — order direct from our grill for fast pickup or local delivery with zero inflated
-              app markups.
+              A Harlem &amp; Bronx classic. Explore a sample menu of burgers, breakfast, and shakes,
+              and try a demo pickup or delivery order. Online ordering is not live yet.
             </p>
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <Button type="button" variant="hero" size="xl" onClick={handleOrderDirect} className="gap-2">
@@ -92,8 +103,8 @@ function HomePage() {
                 Why Order Direct From Jimbo&apos;s?
               </h2>
               <p className="max-w-xl text-sm text-surface-ink-muted sm:text-base">
-                Skip the 25% delivery app surcharges. Your order goes straight from this page to
-                our Harlem or Bronx grill line.
+                In the live site, orders would go directly to the selected kitchen. This concept
+                preview does not send orders or collect payments.
               </p>
             </div>
             <Button type="button" variant="amber" size="lg" onClick={handleOrderDirect}>
@@ -104,26 +115,23 @@ function HomePage() {
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             <div className="space-y-2 border-t border-surface-ink-foreground/15 pt-5">
               <Clock className="h-6 w-6 text-diner-amber" />
-              <h3 className="font-display text-xl font-bold uppercase">15-Minute Fast Pickup</h3>
+              <h3 className="font-display text-xl font-bold uppercase">Direct Pickup</h3>
               <p className="text-sm leading-relaxed text-surface-ink-muted">
-                Order ahead on your phone and walk straight to the counter — hot, bagged, and ready
-                when you arrive.
+                Preview ordering ahead for pickup. Pickup times and availability are to be confirmed.
               </p>
             </div>
             <div className="space-y-2 border-t border-surface-ink-foreground/15 pt-5">
               <Flame className="h-6 w-6 text-diner-amber" />
               <h3 className="font-display text-xl font-bold uppercase">Fresh Off The Flat-Top</h3>
               <p className="text-sm leading-relaxed text-surface-ink-muted">
-                Every patty is smashed to order, pancakes poured fresh, and shakes hand-spun thick
-                right before handoff.
+                Explore a sample selection of griddle burgers, breakfast platters, and diner shakes.
               </p>
             </div>
             <div className="space-y-2 border-t border-surface-ink-foreground/15 pt-5">
               <Wallet className="h-6 w-6 text-diner-amber" />
               <h3 className="font-display text-xl font-bold uppercase">Zero Inflated App Fees</h3>
               <p className="text-sm leading-relaxed text-surface-ink-muted">
-                Pay honest NYC diner menu prices — free pickup and flat $2.99 local delivery with
-                no hidden service fees.
+                The demo shows illustrative menu prices and delivery fees. Final pricing is to be confirmed.
               </p>
             </div>
           </div>
@@ -164,17 +172,14 @@ function HomePage() {
               </h2>
               <p className="text-base leading-relaxed text-muted-foreground">
                 Planning a Bronx office lunch, Harlem block party, or family breakfast spread? Or
-                just have feedback for our kitchen? Drop us a note and our store managers will
-                follow up directly.
+                just have feedback for the kitchen? Try the demo inquiry form — messages are not sent.
               </p>
               <div className="space-y-2 pt-2 text-sm text-foreground/85">
                 <p>
-                  <strong>Group Burger &amp; Chopped Cheese Trays:</strong> Built fresh for 15 to
-                  200+ guests.
+                  <strong>Group Burger &amp; Chopped Cheese Trays:</strong> Availability and group sizes to be confirmed.
                 </p>
                 <p>
-                  <strong>Morning Pancake &amp; Egg Catering:</strong> Hot breakfast boxes ready by
-                  7:30 AM.
+                  <strong>Morning Pancake &amp; Egg Catering:</strong> Options and availability to be confirmed.
                 </p>
               </div>
               <div className="pt-2">

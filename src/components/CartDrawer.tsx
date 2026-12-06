@@ -1,5 +1,4 @@
 import { useState, type FormEvent } from "react";
-import { useServerFn } from "@tanstack/react-start";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -27,7 +26,8 @@ import {
   computeUnitPriceCents,
   directOrderInputSchema,
 } from "@/lib/order-pricing";
-import { submitDirectOrder, type OrderConfirmation } from "@/functions/ordering.functions";
+import { createDemoOrder } from "@/lib/demo-confirmations";
+import type { OrderConfirmation } from "@/functions/ordering.functions";
 
 type DrawerStep = "cart" | "checkout" | "confirmed";
 
@@ -57,7 +57,6 @@ export function CartDrawer() {
   const [submitting, setSubmitting] = useState(false);
   const [confirmation, setConfirmation] = useState<OrderConfirmation | null>(null);
 
-  const runSubmitOrder = useServerFn(submitDirectOrder);
   const activeLocation = getLocationById(locationId);
   const totals = computeOrderTotals(items, fulfillmentType);
 
@@ -99,7 +98,7 @@ export function CartDrawer() {
 
     setSubmitting(true);
     try {
-      const receipt = await runSubmitOrder({ data: parsed.data });
+      const receipt = createDemoOrder(parsed.data);
       setConfirmation(receipt);
       clearCart();
       setStep("confirmed");
@@ -130,12 +129,12 @@ export function CartDrawer() {
             )}
             {step === "cart" && `Your Direct Order (${itemCount})`}
             {step === "checkout" && "Direct Checkout"}
-            {step === "confirmed" && "Order Confirmed"}
+            {step === "confirmed" && "Demo Order Confirmed"}
           </SheetTitle>
           <SheetDescription>
             {step === "confirmed"
-              ? "Fired straight to the Jimbo's grill — no middleman fees."
-              : `${activeLocation.shortName} • Est. ${fulfillmentType === "pickup" ? activeLocation.pickupMinutes : activeLocation.deliveryMinutes} min`}
+              ? "Demo order — nothing has been sent or charged."
+              : `${activeLocation.shortName} • Concept preview`}
           </SheetDescription>
         </SheetHeader>
 
@@ -151,8 +150,7 @@ export function CartDrawer() {
                   Thanks, {confirmation.customerName}!
                 </h3>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Your {confirmation.fulfillmentType} order is in the kitchen. Estimated ready time:{" "}
-                  <strong className="text-foreground">{confirmation.estimatedMinutes} minutes</strong>.
+                  Demo order — in the live site, this order would go straight to the kitchen.
                 </p>
               </div>
 
@@ -181,7 +179,7 @@ export function CartDrawer() {
                     </div>
                   )}
                   <div className="flex justify-between pt-1 text-base font-bold text-foreground">
-                    <span>Total Due</span>
+                    <span>Demo Total — No Charge</span>
                     <span>{formatCents(confirmation.totalCents)}</span>
                   </div>
                 </div>
@@ -258,7 +256,7 @@ export function CartDrawer() {
                   required
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
-                  placeholder="(718) 555-0199"
+                  placeholder="Your phone number"
                 />
               </div>
 
@@ -321,7 +319,7 @@ export function CartDrawer() {
                 <span>{formatCents(totals.totalCents)}</span>
               </div>
               <Button type="submit" size="lg" className="w-full" disabled={submitting}>
-                {submitting ? "Sending to Grill..." : `Place Direct Order • ${formatCents(totals.totalCents)}`}
+                {submitting ? "Preparing Demo..." : `Place Direct Order • ${formatCents(totals.totalCents)}`}
               </Button>
             </div>
           </form>
@@ -368,7 +366,7 @@ export function CartDrawer() {
                       : "cursor-pointer rounded-md border border-border bg-card py-1.5 text-xs font-semibold text-foreground"
                   }
                 >
-                  Pickup • {activeLocation.pickupMinutes}m
+                  Pickup • Demo
                 </button>
                 <button
                   type="button"
@@ -379,7 +377,7 @@ export function CartDrawer() {
                       : "cursor-pointer rounded-md border border-border bg-card py-1.5 text-xs font-semibold text-foreground"
                   }
                 >
-                  Delivery • {activeLocation.deliveryMinutes}m
+                  Delivery • Demo
                 </button>
               </div>
             </div>
@@ -463,7 +461,7 @@ export function CartDrawer() {
                 <span>{formatCents(totals.totalCents)}</span>
               </div>
               <p className="text-xs font-medium text-success">
-                You save ~{formatCents(totals.estimatedAppSavingsCents)} vs. third-party delivery apps.
+                Illustrative prices and fees — subject to confirmation.
               </p>
               <Button
                 type="button"

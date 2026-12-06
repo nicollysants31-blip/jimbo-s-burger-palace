@@ -68,18 +68,16 @@ export function LocationsGrid({ onSelectBranch }: LocationsGridProps) {
                   <Clock className="mt-0.5 h-4 w-4 shrink-0 text-diner-amber" />
                   <span>
                     {loc.hoursWeekday}
-                    <br />
-                    {loc.hoursWeekend}
                   </span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Phone className="h-4 w-4 shrink-0 text-primary" />
-                  <a
+                  {loc.phoneHref ? <a
                     href={loc.phoneHref}
                     className="font-semibold text-foreground underline-offset-4 hover:text-primary hover:underline"
                   >
                     {loc.phoneDisplay}
-                  </a>
+                  </a> : <span>{loc.phoneDisplay}</span>}
                 </div>
               </div>
             </div>
@@ -94,16 +92,16 @@ export function LocationsGrid({ onSelectBranch }: LocationsGridProps) {
                 {isSelected ? "Order From This Branch" : "Select & Order Direct"}
               </Button>
               <div className="grid grid-cols-2 gap-2">
-                <Button variant="outline" size="sm" asChild>
+                {loc.phoneHref && <Button variant="outline" size="sm" asChild>
                   <a href={loc.phoneHref}>
                     <Phone className="h-3.5 w-3.5" /> Call Now
                   </a>
-                </Button>
-                <Button variant="outline" size="sm" asChild>
+                </Button>}
+                {loc.mapsUrl && <Button variant="outline" size="sm" asChild>
                   <a href={loc.mapsUrl} target="_blank" rel="noreferrer">
                     Directions <ExternalLink className="h-3.5 w-3.5" />
                   </a>
-                </Button>
+                </Button>}
               </div>
             </div>
           </article>

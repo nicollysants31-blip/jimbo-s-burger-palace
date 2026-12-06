@@ -31,6 +31,7 @@ use the editor.
 
 ## Architecture Decisions
 
-- **Direct ordering pricing:** Compute all order subtotals, modifiers, tax, and delivery fees server-side from `src/data/jimbos.ts` inside `src/functions/ordering.functions.ts` (outside `src/server/` to satisfy TanStack Start client import protection) so client-submitted totals are never trusted.
-- **Database privacy for public forms:** Store direct orders (`public.orders`) and contact/catering inquiries (`public.contact_inquiries`) via `supabaseAdmin` inside validated TanStack server functions with RLS enabled and no anonymous read policies so customer PII is never exposed to visitors.
+- **Preview submissions:** Use validated, in-memory demo confirmation helpers for checkout and inquiries; existing server endpoints must also return demos without database access so no preview visitor creates live records.
+- **Demo pricing:** Compute illustrative totals from the canonical menu and allowed modifiers in the shared demo helper so receipts cannot trust submitted prices.
+- **Sharing metadata:** Resolve the request origin through a server function and tag the leaf homepage with a share-sized rendition of its displayed burger photo so social image URLs stay absolute across hosts.
 - **Routing structure:** Keep `/` as the primary ordering landing page and expose dedicated `/locations` and `/contact` routes (with optional search params on `/contact`) so navigation and deep links never 404.

@@ -28,17 +28,20 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Contact Jimbo's Hamburger Palace in Harlem or the Bronx (10454 & 10453). Reach out for catering trays, general questions, or kitchen feedback.",
+          "Contact Jimbo's Hamburger Palace in Harlem or the Bronx (10454 & 10453). Concept preview with a demo catering and contact form; messages are not sent.",
       },
       { property: "og:title", content: "Contact & Catering | Jimbo's Hamburger Palace" },
       {
         property: "og:description",
         content:
-          "Send a catering inquiry, general question, or feedback directly to our Harlem and Bronx locations.",
+          "Preview a demo inquiry for our Harlem and Bronx locations. Messages are not sent.",
       },
       { property: "og:type", content: "website" },
+      { name: "robots", content: "noindex, nofollow" },
+      { property: "og:url", content: "/contact" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "/contact" }],
   }),
   component: ContactPage,
 });
@@ -59,21 +62,20 @@ function ContactPage() {
             </h1>
             <p className="text-base leading-relaxed text-muted-foreground">
               Questions about an order, catering trays for your neighborhood event, or feedback for
-              our team? Fill out the form and we&apos;ll save it straight for the store manager at
-              your chosen branch.
+              the team? Try the demo form for your chosen branch. Messages are not sent or saved.
             </p>
             <div className="rounded-xl bg-surface-band p-5 space-y-2 text-sm">
               <div className="font-display text-lg font-bold uppercase text-foreground">
                 Need Something Immediate?
               </div>
               <p className="text-muted-foreground">
-                Call our South Bronx flagship (Willis Ave, 10454) at{" "}
-                <a href="tel:+17185550154" className="font-semibold text-primary hover:underline">
-                  (718) 555-0154
+                Call Burnside/Jerome at{" "}
+                <a href="tel:+17185637187" className="font-semibold text-primary hover:underline">
+                  (718) 563-7187
                 </a>{" "}
                 or Harlem (Amsterdam Ave) at{" "}
-                <a href="tel:+12125550170" className="font-semibold text-primary hover:underline">
-                  (212) 555-0170
+                <a href="tel:+12128658777" className="font-semibold text-primary hover:underline">
+                  (212) 865-8777
                 </a>
                 .
               </p>

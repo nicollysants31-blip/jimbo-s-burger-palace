@@ -32,7 +32,7 @@ describe("Direct ordering pricing and validation rules", () => {
     const basePayload = {
       locationId: "willis-bronx",
       customerName: "Marcus Rivera",
-      customerPhone: "(718) 555-0199",
+      customerPhone: "2128658777",
       items: [{ itemId: "famous-double-palace", modifierIds: [], quantity: 1, notes: "" }],
     };
 
@@ -50,7 +50,7 @@ describe("Direct ordering pricing and validation rules", () => {
     const validDelivery = directOrderInputSchema.safeParse({
       ...basePayload,
       fulfillmentType: "delivery",
-      deliveryAddress: "372 Willis Ave, Bronx, NY 10454",
+      deliveryAddress: "1977 Jerome Ave, Bronx, NY 10453",
     });
     expect(validDelivery.success).toBe(true);
   });
@@ -60,7 +60,7 @@ describe("Direct ordering pricing and validation rules", () => {
       contactInquiryInputSchema.safeParse({
         name: "Devon Brooks",
         email: "devon@example.com",
-        phone: "(718) 555-0144",
+        phone: "7185637187",
         locationId: "willis-bronx",
         inquiryType: "Catering",
         message: "Looking for 40 classic smashed burgers for our Bronx school event.",

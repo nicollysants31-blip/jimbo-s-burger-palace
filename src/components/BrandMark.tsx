@@ -21,7 +21,7 @@ export function BrandMark({ compact = false }: { compact?: boolean }) {
         </span>
         {!compact && (
           <span className="truncate text-[10px] font-semibold tracking-normal text-muted-foreground uppercase sm:text-[11px] sm:tracking-wider">
-            Hamburger Palace • Est. 1970
+            Hamburger Palace
           </span>
         )}
       </span>
